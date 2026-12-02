@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "description": "Task to context routing for agents working on secret-finder. Guidance only.",
+  "categories": {
+    "scanner": {
+      "label": "Secret scanner CLI",
+      "triggers": ["secret", "scanner", "detection rule", "diff parser", "git diff", "cli argument", "false positive"],
+      "files": ["src", "test", "README.md"],
+      "skills": [],
+      "docs": ["README.md", "AI-LOG.md"],
+      "validation": ["bun run typecheck", "bun test"]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "checkout": {
+    "provision": [
+      [
+        "bun",
+        "install",
+        "--frozen-lockfile"
+      ]
+    ]
+  },
+  "evidence": {
+    "reportDir": "comforge-reports"
+  },
+  "repository": {
+    "baseBranch": "main",
+    "name": "secret-finder",
+    "owner": "vikramrao1994",
+    "remote": "origin"
+  },
+  "schema": "comforge-config/v1",
+  "validation": {
+    "commands": [
+      {
+        "name": "typecheck",
+        "run": [
+          "bun",
+          "run",
+          "typecheck"
+        ]
+      },
+      {
+        "name": "test",
+        "run": [
+          "bun",
+          "run",
+          "test"
+        ]
+      }
+    ]
+  },
+  "context": {
+    "manifest": "context/routing.json"
+  },
+  "specification": {
+    "required": true,
+    "digestScheme": "secret-finder-spec/v1",
+    "markerNamespace": "secret-finder-spec",
+    "publisherName": "Secret Finder Specs",
+    "publishToolName": "comforge_spec_publish"
+  },
+  "completion": {
+    "scheme": "secret-finder-completion/v1",
+    "markerNamespace": "secret-finder-lifecycle",
+    "runner": {
+      "id": "claude-code",
+      "label": "Claude Code (Opus 5.5)"
+    }
+  },
+  "security": {
+    "capabilities": [
+      "pulls:create",
+      "pulls:update",
+      "issues:comment",
+      "issues:update"
+    ],
+    "credentials": {
+      "source": "gh"
+    },
+    "authorization": {
+      "mode": "operator"
+    }
+  }
+}
