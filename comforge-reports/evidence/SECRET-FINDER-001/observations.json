@@ -1,0 +1,124 @@
+{
+  "schema": "comforge-observations/v1",
+  "repository": "vikramrao1994/secret-finder",
+  "ticket": "SECRET-FINDER-001",
+  "initiative": "SECRET-FINDER-001",
+  "issueNumber": 3,
+  "specification": {
+    "digest": "947898faafdfa8e4c639a7b1fa4f9be22ff4c9f59cabf671e58912e2833fd759",
+    "digestVerified": true
+  },
+  "base": {
+    "commit": "8ff8ed5e0cc2cfbce029db51a7c676fe92d792e1"
+  },
+  "candidate": {
+    "commit": "843b481b5e726d21e8d3984102e2b9a084034b78",
+    "tree": "5f7ac63f617c9c49de7e6a313780f3a1bf353494"
+  },
+  "changed": {
+    "files": [
+      {
+        "path": "AI-LOG.md",
+        "change": "modified",
+        "additions": 248,
+        "deletions": 0
+      },
+      {
+        "path": "README.md",
+        "change": "added",
+        "additions": 146,
+        "deletions": 0
+      },
+      {
+        "path": "bun.lock",
+        "change": "modified",
+        "additions": 26,
+        "deletions": 0
+      },
+      {
+        "path": "comforge.architecture.json",
+        "change": "added",
+        "additions": 99,
+        "deletions": 0
+      },
+      {
+        "path": "comforge.hygiene.json",
+        "change": "added",
+        "additions": 15,
+        "deletions": 0
+      },
+      {
+        "path": "package.json",
+        "change": "modified",
+        "additions": 4,
+        "deletions": 1
+      },
+      {
+        "path": "src/cli.ts",
+        "change": "added",
+        "additions": 89,
+        "deletions": 0
+      },
+      {
+        "path": "src/scan.ts",
+        "change": "added",
+        "additions": 159,
+        "deletions": 0
+      },
+      {
+        "path": "test/scan.test.ts",
+        "change": "added",
+        "additions": 109,
+        "deletions": 0
+      },
+      {
+        "path": "tsconfig.json",
+        "change": "modified",
+        "additions": 1,
+        "deletions": 0
+      }
+    ],
+    "count": 10,
+    "additions": 896,
+    "deletions": 1,
+    "truncated": false
+  },
+  "validation": {
+    "status": "PASS",
+    "at": "2026-12-02T10:13:52.166Z",
+    "snapshot": false,
+    "policy": "configuration",
+    "commands": [
+      {
+        "name": "typecheck",
+        "exitStatus": 0,
+        "timedOut": false,
+        "durationMs": 199
+      },
+      {
+        "name": "test",
+        "exitStatus": 0,
+        "timedOut": false,
+        "durationMs": 18
+      }
+    ],
+    "summary": null,
+    "reason": null
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "gate": "test",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "generatedBy": {
+    "tool": "@comforge/cli",
+    "version": "0.13.1"
+  }
+}

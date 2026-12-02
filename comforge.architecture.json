@@ -1,0 +1,99 @@
+{
+  "schema": "comforge-architecture-policy/v1",
+  "files": {
+    "ignoreDirectories": [
+      "node_modules",
+      ".git",
+      ".comforge"
+    ]
+  },
+  "analyzers": {
+    "typescript": {
+      "extensions": [
+        ".ts"
+      ],
+      "tsconfig": "tsconfig.json"
+    }
+  },
+  "domains": [
+    {
+      "id": "cli",
+      "root": "src/cli.ts",
+      "description": "Argument parsing, file/stdin reads and Git invocation.",
+      "mayImport": [
+        "scan"
+      ]
+    },
+    {
+      "id": "scan",
+      "root": "src/scan.ts",
+      "description": "Pure diff parsing and detection; no I/O."
+    },
+    {
+      "id": "tests",
+      "root": "test",
+      "description": "Automated tests.",
+      "mayImport": [
+        "scan"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "manifest-integrity",
+      "type": "manifest-integrity",
+      "severity": "error"
+    },
+    {
+      "id": "domain-dependencies",
+      "type": "domain-dependencies",
+      "severity": "error",
+      "remediation": "Only the CLI and tests depend on scan.ts; scan.ts depends on nothing."
+    },
+    {
+      "id": "cycles",
+      "type": "cycles",
+      "severity": "error"
+    },
+    {
+      "id": "comforge-is-dev-only",
+      "type": "resource-ownership",
+      "severity": "error",
+      "from": [
+        "src/**/*.ts"
+      ],
+      "specifiers": [
+        "@comforge/cli",
+        "@comforge/mcp",
+        "@comforge/knowledge",
+        "@comforge/validation",
+        "@comforge/core",
+        "@comforge/github",
+        "@comforge/ledger"
+      ],
+      "owners": [{ "path": ".claude/", "reason": "Comforge is used only by development tooling, never by the scanner in src/" }],
+      "remediation": "Comforge is development infrastructure; the scanner must run without it (issue #1)."
+    },
+    {
+      "id": "scan-is-pure",
+      "type": "resource-ownership",
+      "severity": "error",
+      "from": [
+        "src/**/*.ts"
+      ],
+      "specifiers": [
+        "node:fs",
+        "node:child_process",
+        "fs",
+        "child_process"
+      ],
+      "owners": [
+        {
+          "path": "src/cli.ts",
+          "reason": "the CLI is the only module that reads files or runs Git"
+        }
+      ],
+      "remediation": "Keep I/O in src/cli.ts so scanning stays deterministic and testable."
+    }
+  ]
+}

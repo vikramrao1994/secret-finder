@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2619,
+      "path": "comforge-reports/evidence/SECRET-FINDER-001/observations.json",
+      "sha256": "ea4172c54edee8b58262c49612a2c0255d5d434edb074b93ef570715393fce51"
+    }
+  ],
+  "candidate": "843b481b5e726d21e8d3984102e2b9a084034b78",
+  "observations": {
+    "digest": "6d9863d30a21ae6006b23691f5723ec422f29f18a309f33493200e5a6431dead",
+    "path": "comforge-reports/evidence/SECRET-FINDER-001/observations.json"
+  },
+  "report": {
+    "bytes": 3444,
+    "path": "comforge-reports/SECRET-FINDER-001-report.md",
+    "sha256": "fd9ac4f1acda11e7340c48c1d63197df086e841752cf55a249c8836fa0971f45"
+  },
+  "reportType": "implementation",
+  "schema": "comforge-evidence-manifest/v2",
+  "subject": {
+    "phase": null,
+    "ticket": "SECRET-FINDER-001"
+  }
+}
