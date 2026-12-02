@@ -1,0 +1,15 @@
+{
+  "schema": "comforge-hygiene-policy/v1",
+  "files": { "ignoreDirectories": ["node_modules", ".git", ".comforge"] },
+  "relevantPaths": ["README.md", "AI-LOG.md", "src/", "test/", "package.json"],
+  "rules": [
+    {
+      "id": "doc-references",
+      "type": "reference-integrity",
+      "severity": "error",
+      "sources": ["README.md", "AI-LOG.md"],
+      "references": { "prefixes": ["src", "test", "context", ".claude"], "extensions": ["ts", "json", "md"] }
+    },
+    { "id": "large-files", "type": "large-file", "severity": "warning", "maxBytes": 200000 }
+  ]
+}
