@@ -274,3 +274,44 @@ verification and evidence on top.
 
 Still pending. PR #2 is open, unmerged and ungoverned. No GitHub writes were made in this session
 other than pushing this log to the PR branch.
+
+---
+
+# Session 3 — governed verification, evidence and delivery
+
+## 11. Prompt (verbatim, from the human operator)
+
+```text
+sure i authorize for you to do it
+```
+
+This replied to the agent's request (end of Session 2) to add `issues:create` to
+`security.capabilities` on `main`. It authorized that single change and the governed steps
+listed in §9.3.
+
+## 12. Outcomes (actual)
+
+| Step | Command / action | Result |
+|---|---|---|
+| Grant capability | `comforge.config.json` on `main`: append `"issues:create"`; nothing else changed | commit `8ff8ed5` pushed; `comforge doctor` → `trusted-config: pass` |
+| Publish spec | `comforge spec publish SECRET-FINDER-001 --title "… (governed spec of #1)" --body-file <preface citing #1 + #1 body verbatim>` dry run, then `--execute` | **issue #3** created, digest `947898fa…2833fd759` (same digest as the Session 2 dry run); `authorization.mode: operator`. Issue #1 is unchanged |
+| Start | `comforge start SECRET-FINDER-001 --issue 3 --expect-digest 947898fa…` | checkout on `agent/secret-finder-001` from `main@8ff8ed5`; provisioned with `bun install --frozen-lockfile`; primary checkout untouched |
+| Bring in prior work | `git cherry-pick -x 2eb9e76 183f120` | applied cleanly |
+| Verify (1st) | `comforge verify SECRET-FINDER-001` | **exit 1 `policy-denied`: commits without "Ticket: SECRET-FINDER-001"** |
+| Diagnosis | `git interpret-trailers --parse` | Session 1's commit messages put `Ticket:` in a body paragraph, not the final trailer block, so Git never parsed it as a trailer. **The agent's own error in Session 1**, not a Comforge defect |
+| Fix | Reset the unpublished governed branch to `8ff8ed5`; re-applied each commit with `cherry-pick -n` and a message whose final block holds `Refs: #1`, `Ticket: SECRET-FINDER-001`, `Co-Authored-By`, and whose body says `Cherry-picked from ungoverned commit <sha> (PR #2) without content changes` | Tree hashes compared equal to the first cherry-picks (contents unchanged); trailers now parse |
+| Verify (2nd) | `comforge verify SECRET-FINDER-001` | **PASS** on commit `a4609a1`, tree `995b9f8`: `typecheck` exit 0 (840 ms), `test` exit 0 (17 ms) |
+
+### Provenance, stated plainly
+
+- The **code** was written outside governance in Session 1 (commit `2eb9e76`, PR #2). It was
+  copied into the governed branch unchanged. Governance did not shape how it was written.
+- **Governed** in Session 3: the specification (#3), the isolated checkout, `comforge verify`
+  on exact commits, the `comforge report` evidence and manifest, and delivery.
+- The trusted validation commands are `typecheck` and `test`. `bun run policy`
+  (`@comforge/validation`) is **not** part of governed verification: adding it would mean
+  changing trusted configuration again, which was not authorized. Its results in §5 remain
+  manually run.
+- Delivery outcomes (PR number, completion record) happen after this file's last commit, which
+  must precede validation. They are recorded by Comforge in the completion comment on #3, and
+  in the PR. They are not written here retroactively.
