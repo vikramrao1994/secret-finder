@@ -61,7 +61,8 @@
       "pulls:create",
       "pulls:update",
       "issues:comment",
-      "issues:update"
+      "issues:update",
+      "issues:create"
     ],
     "credentials": {
       "source": "gh"
