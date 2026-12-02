@@ -186,3 +186,91 @@ captured `echo`'s status; re-run directly, `--stdin` exited 1.)
 Pending. The PR stops at the review boundary. The agent did not merge, approve or close anything.
 A reviewer should check: the three tests, one smoke test per mode, the F1 decision, and that no
 real credential appears anywhere in the diff.
+
+---
+
+# Session 2 — attempt to bring the work under governance
+
+Everything above was done **outside** the governed lifecycle: commit `2eb9e76` on
+`feat/secret-finder-001`, PR #2, validation run by hand. Nothing in this section changes that
+history or claims it was governed.
+
+## 8. Prompt (verbatim, from the human operator)
+
+```text
+The initial bootstrap commit to main is accepted. Do not relax any governance controls.
+
+Publish a new governed Comforge specification derived from issue #1, preserving and referencing
+the original issue.
+
+Investigate whether the existing branch and PR #2 can be adopted into the governed workflow
+using supported Comforge capabilities. Preserve the implementation and avoid duplicate work.
+
+Complete verification, evidence generation and delivery wherever supported. Clearly distinguish
+previous ungoverned implementation from subsequent governed verification. Do not fabricate
+retrospective provenance or bypass controls.
+
+If adoption is unsupported, document the exact blocker rather than creating a workaround or
+rebuilding Comforge functionality.
+
+Update AI-LOG.md with this prompt and actual outcomes. Keep the challenge scope minimal. Stop at
+human review; do not merge.
+```
+
+## 9. Outcomes (actual)
+
+### 9.1 Publishing a governed specification: blocked by trusted configuration
+
+The body was a short preface citing #1, followed by issue #1's body verbatim.
+
+| Step | Command | Result |
+|---|---|---|
+| Dry run | `comforge spec publish SECRET-FINDER-001 --title "… (governed spec of #1)" --body-file <preface + #1 body> --json` | `action: create`, `executed: false`, digest `947898faafdfa8e4c639a7b1fa4f9be22ff4c9f59cabf671e58912e2833fd759` |
+| Execute | same with `--execute` | **exit 2** `config-invalid`: `publishing a specification needs the issues:create capability in security.capabilities` |
+
+The trusted `comforge.config.json` on `main` grants `pulls:create`, `pulls:update`,
+`issues:comment` and `issues:update`, but **not `issues:create`**. Comforge reads this list only
+from the base branch, so a branch cannot change it. Adding it would widen what Comforge may write
+to GitHub. Under "do not relax any governance controls", the agent did **not** add it. No issue
+was created.
+
+### 9.2 Adopting `feat/secret-finder-001` / PR #2: unsupported
+
+| Route checked | Result |
+|---|---|
+| `comforge revise 2 --no-provision` (resume an initiative from its open PR) | exit 1 `not-found`: `#2 (feat/secret-finder-001) is not an initiative branch` |
+| An adopt or import command | none in `comforge capabilities` or the CLI reference. `migrate` imports only an earlier `agent-lifecycle/v1` state named in `state.legacy`; writing such records for this work would fabricate provenance, so it was not used |
+| `start` on the existing branch | not offered: `start` always clones a new checkout on `<tickets.branchPrefix><ticket>` (default `agent/secret-finder-001`) from the fetched base |
+| `comforge verify SECRET-FINDER-001` | exit 1 `not-found`: `SECRET-FINDER-001 has no local state; run comforge start SECRET-FINDER-001` |
+| `comforge report observe SECRET-FINDER-001` | exit 1, same message |
+| `comforge status SECRET-FINDER-001` | exit 1 `not-found`: `SECRET-FINDER-001 has no local state` |
+
+**Conclusion:** Comforge 0.13.1 cannot adopt an existing branch or PR into an initiative.
+Governed verification, evidence (`report`) and delivery all need an initiative. An initiative
+needs `start`, which needs a published specification, which needs `issues:create`. **The single
+blocking control is the missing `issues:create` capability.** No verification, evidence or
+delivery was produced in this session, and none is claimed.
+
+(The agent's first attempt to record the errors above looped over commands held in one shell
+variable; zsh passed each as a single word, so Comforge answered `unknown command`. The commands
+were re-run individually. The table shows the real outputs.)
+
+### 9.3 What would complete it (owner decision, not done)
+
+1. The owner adds `"issues:create"` to `security.capabilities` in `comforge.config.json` on
+   `main`.
+2. `comforge spec publish SECRET-FINDER-001 … --execute`, with the same body (preface + #1).
+3. `comforge start SECRET-FINDER-001 --issue <new>` → checkout on `agent/secret-finder-001`.
+4. In that checkout, `git cherry-pick -x 2eb9e76` and the AI-LOG commits, so the governed branch
+   visibly says the code came from the ungoverned commit. Add a `Ticket: SECRET-FINDER-001`
+   trailer on a governed commit.
+5. `comforge verify`, then `report observe` / `generate` / `manifest` / `verify`, then `deliver`
+   (dry run first, then `--execute`) → a new PR. PR #2 is then closed as superseded by a human.
+
+No code would be rewritten. The implementation is reused, and the governed PR would only add
+verification and evidence on top.
+
+## 10. Human verification
+
+Still pending. PR #2 is open, unmerged and ungoverned. No GitHub writes were made in this session
+other than pushing this log to the PR branch.
